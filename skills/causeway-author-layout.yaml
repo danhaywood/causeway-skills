@@ -1,0 +1,43 @@
+name: causeway-author-layout
+type: skill
+description: >
+  Create or update Causeway layout metadata for domain objects, view models,
+  mixins, actions, properties, and collections.
+
+inherits:
+  - ../guardrails/causeway-feature-definition-of-done.yaml
+  - ../guardrails/causeway-security-layout-review.yaml
+  - ../guardrails/causeway-metamodel-safety.yaml
+
+triggers:
+  - update the layout
+  - put this action in a fieldset
+  - add this collection to a tab
+  - tidy the Causeway screen
+
+inputs:
+  required:
+    - target_type
+    - desired_user_flow
+  optional:
+    - existing_layout_xml
+    - member_list
+    - fieldsets
+    - tabs
+    - action_associations
+
+steps:
+  - Inspect existing layout style and follow it.
+  - Group properties into meaningful fieldsets.
+  - Place collections into appropriate tabs or regions.
+  - Associate actions with relevant properties/collections where useful.
+  - Hide or de-emphasise technical/audit fields unless required.
+  - Preserve existing member IDs and layout references.
+  - Validate that all layout references correspond to actual members.
+  - Add or update tests/checks that detect orphaned layout entries where the project supports this.
+  - Report layout changes and any members intentionally left unplaced.
+
+checks:
+  - No orphaned layout references.
+  - No accidental exposure of technical members.
+  - Layout supports the intended user workflow.

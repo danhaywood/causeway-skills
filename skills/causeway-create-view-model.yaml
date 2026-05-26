@@ -1,0 +1,45 @@
+name: causeway-create-view-model
+type: skill
+description: >
+  Create a Causeway view model for reports, dashboards, wizards, projections,
+  search screens, or workflow screens.
+
+inherits:
+  - ../guardrails/causeway-feature-definition-of-done.yaml
+  - ../guardrails/causeway-testing-and-verification.yaml
+  - ../guardrails/causeway-metamodel-safety.yaml
+
+triggers:
+  - create a view model
+  - create a dashboard
+  - create a report screen
+  - create a wizard
+  - create a projection
+
+inputs:
+  required:
+    - view_model_purpose
+    - state_required
+  optional:
+    - backing_queries
+    - actions
+    - collections
+    - serialization_strategy
+    - layout_location
+
+steps:
+  - Confirm that a view model is preferable to an entity or service action.
+  - Define bookmarkable/serializable state.
+  - Add properties, collections, and actions needed by the workflow.
+  - Inject services for lookups and calculations.
+  - Avoid persistence annotations unless the project convention requires them.
+  - Add layout metadata.
+  - Add fixtures or builders to create meaningful states.
+  - Add tests for construction, serialization/bookmark state, actions, collections, and edge cases.
+  - Review security and API exposure.
+  - Run relevant tests and report commands/outcomes.
+
+checks:
+  - View model state is minimal and stable.
+  - Heavy queries are delegated to services/repositories.
+  - Tests verify the workflow, not just getters.

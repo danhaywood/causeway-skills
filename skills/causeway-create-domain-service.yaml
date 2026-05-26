@@ -1,0 +1,42 @@
+name: causeway-create-domain-service
+type: skill
+description: >
+  Create or refactor a Causeway domain service, repository, policy service, or
+  integration service while avoiding an anaemic domain model.
+
+inherits:
+  - ../guardrails/causeway-feature-definition-of-done.yaml
+  - ../guardrails/causeway-testing-and-verification.yaml
+  - ../guardrails/causeway-metamodel-safety.yaml
+
+triggers:
+  - create a domain service
+  - create a repository
+  - add a query service
+  - extract this logic into a service
+
+inputs:
+  required:
+    - service_purpose
+    - target_module
+  optional:
+    - exposed_menu_actions
+    - injected_dependencies
+    - transaction_needs
+    - query_methods
+
+steps:
+  - Decide whether logic belongs in an entity/mixin or a service.
+  - Use services for repositories, factories, policies, cross-aggregate operations, and infrastructure integration.
+  - Keep object-specific state transitions on entities or mixins where appropriate.
+  - Implement the service using project conventions.
+  - Add menu actions only if the service is intended to be user-facing.
+  - Add tests for queries, transaction behaviour, injection usage, empty results, and edge cases.
+  - Add fixture data for query/service tests.
+  - Review security if the service exposes menu actions.
+  - Run relevant tests and report commands/outcomes.
+
+checks:
+  - Service does not make domain objects anaemic.
+  - Query return types and null/empty semantics are explicit.
+  - Menu actions are secured and laid out if user-facing.

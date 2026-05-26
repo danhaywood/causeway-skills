@@ -1,0 +1,48 @@
+name: causeway-add-property-or-collection
+type: skill
+description: >
+  Add or change a Causeway property or collection, including persistence,
+  layout, business rules, fixtures, and tests.
+
+inherits:
+  - ../guardrails/causeway-feature-definition-of-done.yaml
+  - ../guardrails/causeway-testing-and-verification.yaml
+  - ../guardrails/causeway-metamodel-safety.yaml
+
+triggers:
+  - add a property
+  - add a field
+  - add a collection
+  - show these related objects
+  - expose this value
+
+inputs:
+  required:
+    - target_type
+    - member_name
+    - member_kind
+    - intended_meaning
+  optional:
+    - persistence_mapping
+    - relationship_cardinality
+    - validation_rules
+    - layout_location
+    - ordering_rules
+
+steps:
+  - Inspect existing properties/collections and persistence conventions.
+  - Decide whether the member should be persisted, derived, contributed, or view-model-only.
+  - Implement the property or collection.
+  - Add validation, defaults, choices, auto-complete, hidden/disabled rules where relevant.
+  - Add or update persistence mapping where required.
+  - Update layout XML or annotations consistently.
+  - Add or update fixture data.
+  - Add tests for round-trip persistence, derived value correctness, collection contents, ordering, and negative validation.
+  - Review security and API exposure.
+  - Run relevant tests and report commands/outcomes.
+
+checks:
+  - Member does not accidentally expose technical state.
+  - Relationship cardinality and ownership are clear.
+  - Collection ordering is deterministic where user-visible.
+  - Tests cover persistence or derivation as appropriate.

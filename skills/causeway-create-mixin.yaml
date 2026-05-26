@@ -1,0 +1,46 @@
+name: causeway-create-mixin
+type: skill
+description: >
+  Create a Causeway mixin to contribute an action, property, or collection to an
+  existing type.
+
+inherits:
+  - ../guardrails/causeway-feature-definition-of-done.yaml
+  - ../guardrails/causeway-testing-and-verification.yaml
+  - ../guardrails/causeway-metamodel-safety.yaml
+
+triggers:
+  - create a mixin
+  - contribute an action
+  - add behaviour without changing the entity
+  - add optional module behaviour
+
+inputs:
+  required:
+    - target_type
+    - contributed_member_name
+    - contributed_member_kind
+    - intended_behaviour
+  optional:
+    - associated_member
+    - layout_location
+    - security_roles
+    - module_boundary_reason
+
+steps:
+  - Confirm a mixin is appropriate: optional behaviour, module separation, third-party class, or vertical feature slice.
+  - Inspect existing mixin naming conventions.
+  - Create the mixin with constructor-injected target object.
+  - Implement the contributed member.
+  - Add business rules using support methods or @MemberSupport.
+  - Associate with a property/collection/action where useful.
+  - Update layout/security if needed.
+  - Add fixtures or reuse existing target object fixtures.
+  - Add tests that verify contribution appears on the target type and behaves correctly.
+  - Run relevant tests and report commands/outcomes.
+
+checks:
+  - Mixin name follows project convention, usually Target_memberName.
+  - The target type is not modified unless necessary.
+  - Tests verify happy path and hidden/disabled/validation behaviour.
+  - No duplicate contributed member conflicts are introduced.

@@ -1,0 +1,39 @@
+name: causeway-review-security-permissions
+type: skill
+description: >
+  Review and update Causeway/SecMan permissions for changed domain members,
+  services, menus, and contributed members.
+
+inherits:
+  - ../guardrails/causeway-security-layout-review.yaml
+  - ../guardrails/causeway-testing-and-verification.yaml
+
+triggers:
+  - update permissions
+  - review security
+  - add SecMan permissions
+  - who can use this action
+  - secure this feature
+
+inputs:
+  required:
+    - changed_members
+  optional:
+    - roles
+    - permission_seed_data
+    - security_fixtures
+    - existing_secman_config
+
+steps:
+  - Identify feature identifiers affected by the change.
+  - Identify existing roles and permission patterns.
+  - Suggest least-privilege permission updates.
+  - Update seed data/fixtures if appropriate.
+  - Add tests or verification notes for allowed and denied access where infrastructure supports it.
+  - Flag admin/destructive/export/import actions for explicit review.
+  - Report any external/manual security configuration required.
+
+checks:
+  - New feature is not accidentally available to everyone.
+  - Existing roles are not broadened unnecessarily.
+  - Permission fixtures remain deterministic.

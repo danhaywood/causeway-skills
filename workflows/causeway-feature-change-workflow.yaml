@@ -1,0 +1,49 @@
+name: causeway-feature-change-workflow
+type: orchestrator
+description: >
+  Standard workflow for implementing a new Apache Causeway feature using
+  specialised skills plus cross-cutting guardrails.
+
+inherits:
+  - ../guardrails/causeway-feature-definition-of-done.yaml
+  - ../guardrails/causeway-testing-and-verification.yaml
+  - ../guardrails/causeway-metamodel-safety.yaml
+  - ../guardrails/causeway-security-layout-review.yaml
+
+workflow:
+  - step: classify-change
+    instructions:
+      - Determine whether the request adds or changes an action, property,
+        collection, mixin, view model, domain service, repository, fixture,
+        security rule, layout, API exposure, or migration.
+      - Identify the smallest set of skills needed.
+
+  - step: inspect-existing-patterns
+    instructions:
+      - Inspect nearby modules for naming, annotation, layout, fixture, and test
+        conventions.
+      - Reuse project conventions over generic Causeway examples.
+
+  - step: implement-feature
+    instructions:
+      - Invoke the most specific feature skill.
+      - Keep implementation small and domain-focused.
+      - Preserve public member IDs unless change requires otherwise.
+
+  - step: add-verification
+    instructions:
+      - Invoke fixture and test skills appropriate to the feature.
+      - Add happy-path and negative/business-rule tests.
+      - Add persistence, security, and layout verification where relevant.
+
+  - step: run-checks
+    instructions:
+      - Run narrow tests first.
+      - Run module-level build/test if practical.
+      - Capture exact commands and outcomes.
+
+  - step: final-report
+    instructions:
+      - Report Implemented.
+      - Report Verified, including test classes and commands.
+      - Report Not verified / follow-up items honestly.

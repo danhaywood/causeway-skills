@@ -1,0 +1,40 @@
+name: causeway-analyse-domain-object
+type: skill
+description: >
+  Analyse an Apache Causeway domain object, view model, mixin, or service and
+  summarise its Causeway-visible surface.
+
+triggers:
+  - analyse this Causeway class
+  - explain this domain object
+  - what actions/properties/collections does this expose
+  - review the metamodel surface
+
+inputs:
+  required:
+    - target_class_or_module
+  optional:
+    - layout_xml
+    - security_seed_data
+    - tests
+
+steps:
+  - Inspect annotations, methods, fields, nested classes, and mixins.
+  - Identify actions, properties, collections, menus, injected services, and support methods.
+  - Identify hide/disable/validate/default/choices/auto-complete rules.
+  - Identify layout XML or layout annotations affecting the class.
+  - Identify security/permission impact if data is available.
+  - Identify suspicious exposed technical members.
+  - Summarise the domain lifecycle and user-facing behaviour.
+
+outputs:
+  - domain_surface_summary
+  - business_rules_summary
+  - layout_summary
+  - security_notes
+  - testability_notes
+
+checks:
+  - Do not infer business rules that are not present unless clearly marked as suggestions.
+  - Flag stale layout entries or member references that do not match code.
+  - Flag support methods with suspicious names or signatures.

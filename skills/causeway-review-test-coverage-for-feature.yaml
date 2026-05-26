@@ -1,0 +1,40 @@
+name: causeway-review-test-coverage-for-feature
+type: skill
+description: >
+  Review whether a Causeway feature has adequate automated verification.
+
+inherits:
+  - ../guardrails/causeway-testing-and-verification.yaml
+
+triggers:
+  - review test coverage
+  - are these tests enough
+  - check verification
+  - what tests are missing
+
+inputs:
+  required:
+    - feature_description
+    - existing_tests
+  optional:
+    - fixtures
+    - changed_files
+    - security_requirements
+    - layout_changes
+
+steps:
+  - Map feature requirements to expected test cases.
+  - Identify happy-path, negative, validation, persistence, security, and layout cases.
+  - Compare expected cases to existing tests.
+  - Identify gaps with concrete test suggestions.
+  - Prioritise missing tests by risk.
+
+outputs:
+  - coverage_matrix
+  - missing_tests
+  - risk_notes
+  - recommended_next_tests
+
+checks:
+  - Do not treat line coverage as sufficient evidence.
+  - Focus on domain behaviours and Causeway-visible rules.

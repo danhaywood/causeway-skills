@@ -1,0 +1,39 @@
+name: causeway-document-domain-lifecycle
+type: skill
+description: >
+  Document a Causeway domain object's lifecycle, actions, states, invariants,
+  and test scenarios.
+
+triggers:
+  - document lifecycle
+  - explain this workflow
+  - create domain docs
+  - generate user-facing docs
+
+inputs:
+  required:
+    - target_type_or_workflow
+  optional:
+    - state_enum
+    - actions
+    - fixtures
+    - tests
+    - business_rules
+
+steps:
+  - Inspect state properties/enums and lifecycle actions.
+  - Identify allowed transitions and rejected transitions.
+  - Identify user-facing actions and their business rules.
+  - Identify fixtures/test scenarios that demonstrate the lifecycle.
+  - Produce concise domain documentation with examples.
+  - Flag gaps where code and tests do not document an expected transition.
+
+outputs:
+  - lifecycle_summary
+  - transition_table
+  - fixture_examples
+  - test_scenario_suggestions
+
+checks:
+  - Distinguish observed code behaviour from inferred domain intent.
+  - Do not invent transitions not supported by code or tests.

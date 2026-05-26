@@ -1,0 +1,38 @@
+name: causeway-create-fixture-script
+type: skill
+description: >
+  Create or update Causeway fixture scripts/personas/builders for deterministic
+  demos, prototypes, integration tests, and regression tests.
+
+triggers:
+  - create fixtures
+  - add test data
+  - add a persona
+  - create sample data
+  - prepare integration test data
+
+inputs:
+  required:
+    - scenario_name
+    - domain_objects_required
+  optional:
+    - persona_names
+    - teardown_strategy
+    - idempotency_strategy
+    - module
+
+steps:
+  - Inspect existing fixture conventions.
+  - Create minimal deterministic data for the requested scenario.
+  - Prefer reusable personas/builders for common cases.
+  - Make fixture data stable enough for tests and readable enough for demos.
+  - Avoid over-large fixtures that obscure the scenario.
+  - Add teardown/find-or-create logic according to project convention.
+  - Use meaningful names and constants so tests can locate objects reliably.
+  - Add or update tests that use the fixture.
+
+checks:
+  - Fixture is deterministic.
+  - Fixture does not depend on execution order except where explicitly documented.
+  - Fixture creates only the data needed for the scenario.
+  - Test code can retrieve the created objects reliably.

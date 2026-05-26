@@ -1,0 +1,43 @@
+name: causeway-add-business-rules
+type: skill
+description: >
+  Add or modify Causeway business rules for visibility, usability, validation,
+  defaults, choices, and auto-complete.
+
+inherits:
+  - ../guardrails/causeway-feature-definition-of-done.yaml
+  - ../guardrails/causeway-testing-and-verification.yaml
+  - ../guardrails/causeway-metamodel-safety.yaml
+
+triggers:
+  - add validation
+  - disable this action when
+  - hide this property when
+  - add choices
+  - add defaults
+  - add auto-complete
+
+inputs:
+  required:
+    - target_member
+    - business_rule
+  optional:
+    - rule_reason_message
+    - states
+    - parameters
+    - security_context
+
+steps:
+  - Identify the supported member and its type.
+  - Choose the right rule kind: hide, disable, validate, default, choices, or auto-complete.
+  - Implement the support method or @MemberSupport form using project conventions.
+  - Keep rule messages user-facing and specific.
+  - Avoid duplicating rules in UI-only code if they are domain invariants.
+  - Add tests for allowed and disallowed cases.
+  - Add fixture states that exercise each important branch.
+  - Run relevant tests and report commands/outcomes.
+
+checks:
+  - Support method signature matches the member.
+  - Validation does not replace deeper invariant checks where those are required.
+  - Tests cover at least one allowed and one rejected/disabled/hidden case.

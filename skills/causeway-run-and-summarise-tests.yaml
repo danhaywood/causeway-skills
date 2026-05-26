@@ -1,0 +1,41 @@
+name: causeway-run-and-summarise-tests
+type: skill
+description: >
+  Run relevant tests for a Causeway change and produce an evidence-oriented
+  verification summary.
+
+triggers:
+  - run tests
+  - verify the change
+  - summarise test results
+  - what was tested
+
+inputs:
+  required:
+    - changed_feature
+    - candidate_test_commands
+  optional:
+    - module
+    - test_classes
+    - build_tool
+    - known_slow_tests
+
+steps:
+  - Identify the narrowest relevant test command.
+  - Run or propose the narrow test command.
+  - Run or propose module-level tests if practical.
+  - Capture exact command, pass/fail status, and important failures.
+  - Map test evidence back to feature requirements.
+  - Report any unverified areas honestly.
+
+outputs:
+  - commands_run
+  - tests_added_or_changed
+  - behaviours_verified
+  - behaviours_not_verified
+  - failures_or_warnings
+
+checks:
+  - Do not claim tests were run if they were not.
+  - Do not hide failing tests.
+  - Include enough detail for a human to reproduce verification.

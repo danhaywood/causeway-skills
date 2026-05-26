@@ -1,0 +1,40 @@
+name: causeway-generate-integration-test
+type: skill
+description: >
+  Generate or update integration tests for Apache Causeway-visible behaviour.
+
+inherits:
+  - ../guardrails/causeway-testing-and-verification.yaml
+
+triggers:
+  - add tests
+  - generate integration test
+  - verify this action
+  - test this Causeway feature
+
+inputs:
+  required:
+    - feature_under_test
+    - expected_behaviour
+  optional:
+    - fixtures
+    - business_rules
+    - persistence_effects
+    - security_context
+    - test_class_convention
+
+steps:
+  - Inspect existing test style and naming conventions.
+  - Identify the minimum fixture state required.
+  - Add happy-path test.
+  - Add negative/business-rule test.
+  - Add persistence reload/transaction test where relevant.
+  - Add security/layout/metamodel test where project infrastructure supports it.
+  - Use AssertJ/JUnit conventions where applicable.
+  - Run the narrowest relevant tests and report commands/outcomes.
+
+checks:
+  - Test names describe behaviour.
+  - Tests are deterministic and isolated.
+  - Tests verify observable domain behaviour, not incidental implementation details.
+  - Failure messages are useful.

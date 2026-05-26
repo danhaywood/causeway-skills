@@ -1,0 +1,38 @@
+name: causeway-modernize-isis-to-causeway
+type: skill
+description: >
+  Modernize Apache Isis-era code to Apache Causeway conventions while preserving
+  behaviour, layout, security, and tests.
+
+inherits:
+  - ../guardrails/causeway-feature-definition-of-done.yaml
+  - ../guardrails/causeway-testing-and-verification.yaml
+  - ../guardrails/causeway-metamodel-safety.yaml
+
+triggers:
+  - migrate Isis to Causeway
+  - modernize Causeway code
+  - update annotations
+  - convert old support methods
+
+inputs:
+  required:
+    - target_module_or_files
+  optional:
+    - migration_scope
+    - compatibility_constraints
+    - package_rename_rules
+
+steps:
+  - Identify old Isis package names, annotations, APIs, and support-method conventions.
+  - Apply the smallest safe modernization.
+  - Preserve member IDs, layout references, bookmarks, permissions, and tests where possible.
+  - Update imports and annotations.
+  - Update fixtures and tests if APIs changed.
+  - Validate metamodel, layout, and security references.
+  - Run relevant tests and report commands/outcomes.
+
+checks:
+  - No unintentional public member rename.
+  - No stale layout/security references.
+  - Tests demonstrate preserved behaviour.

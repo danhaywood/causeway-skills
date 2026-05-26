@@ -1,0 +1,53 @@
+name: causeway-metamodel-safety
+type: guardrail
+description: >
+  Rules for keeping Apache Causeway metamodel changes safe and discoverable.
+
+rules:
+  - id: detect-member-type
+    rule: >
+      Determine whether the change affects an action, property, collection,
+      domain service, menu, view model, mixin, or fixture.
+
+  - id: support-method-signatures
+    rule: >
+      Ensure support methods match the member they support. Check naming and
+      signatures for hide/disable/validate/default/choices/auto-complete methods
+      or @MemberSupport methods.
+
+  - id: action-semantics
+    rule: >
+      Ensure every action has suitable semantics: SAFE for read-only operations,
+      IDEMPOTENT where repeated invocation is safe, and NON_IDEMPOTENT where
+      state changes are not repeat-safe.
+
+  - id: no-technical-leakage
+    rule: >
+      Avoid accidentally exposing technical getters, persistence internals,
+      mutable collections, framework state, injected services, or audit fields as
+      user-facing members.
+
+  - id: preserve-member-ids
+    rule: >
+      Do not rename members casually. Renames can affect layout XML, bookmarks,
+      REST clients, security permissions, tests, and user documentation.
+
+  - id: layout-references
+    rule: >
+      Check layout references after changing member names or visibility.
+
+  - id: duplicate-members
+    rule: >
+      Check for duplicate contributed members, duplicated action names, ambiguous
+      mixins, or conflicting layout/menu contributions.
+
+  - id: injected-services
+    rule: >
+      Use injected services for repositories, factories, policies, integration
+      points, and cross-aggregate operations. Do not expose injected services as
+      domain properties.
+
+  - id: transaction-awareness
+    rule: >
+      Be explicit about transaction boundaries for actions that create, mutate,
+      delete, or publish domain events.

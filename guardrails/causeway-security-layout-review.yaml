@@ -1,0 +1,35 @@
+name: causeway-security-layout-review
+type: guardrail
+description: >
+  Security and layout review rules for Apache Causeway feature changes.
+
+rules:
+  - id: security-feature-impact
+    rule: >
+      For any new or renamed action/property/collection/service/menu, identify
+      the relevant security feature identifier or permission impact.
+
+  - id: least-privilege
+    rule: >
+      Do not grant permissions broadly by default. Suggest least-privilege role
+      changes and seed data updates where applicable.
+
+  - id: admin-actions
+    rule: >
+      Be especially cautious with destructive, administrative, batch, export,
+      import, or integration-triggering actions.
+
+  - id: layout-consistency
+    rule: >
+      Follow the module's existing layout style: layout XML, annotations, or a
+      documented mix. Do not randomly mix styles.
+
+  - id: navigation
+    rule: >
+      Ensure parent/child navigation, associated actions, fieldsets, tabs, and
+      table placement make sense for the user workflow.
+
+  - id: api-surface
+    rule: >
+      If REST/API exposure exists, consider whether the new member should be
+      exposed as-is, hidden, secured, or wrapped by a dedicated view model/API.

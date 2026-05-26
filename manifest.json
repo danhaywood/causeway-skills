@@ -1,0 +1,31 @@
+{
+  "name": "causeway-agentic-skills",
+  "version": "0.1.0",
+  "description": "Agentic AI skills and guardrails for Apache Causeway feature work",
+  "files": [
+    "ALL_RULES_COPY_PASTE.md",
+    "README.md",
+    "guardrails/causeway-feature-definition-of-done.yaml",
+    "guardrails/causeway-metamodel-safety.yaml",
+    "guardrails/causeway-security-layout-review.yaml",
+    "guardrails/causeway-testing-and-verification.yaml",
+    "skills/causeway-add-business-rules.yaml",
+    "skills/causeway-add-domain-action.yaml",
+    "skills/causeway-add-property-or-collection.yaml",
+    "skills/causeway-analyse-domain-object.yaml",
+    "skills/causeway-author-layout.yaml",
+    "skills/causeway-create-domain-service.yaml",
+    "skills/causeway-create-fixture-script.yaml",
+    "skills/causeway-create-mixin.yaml",
+    "skills/causeway-create-view-model.yaml",
+    "skills/causeway-document-domain-lifecycle.yaml",
+    "skills/causeway-generate-integration-test.yaml",
+    "skills/causeway-modernize-isis-to-causeway.yaml",
+    "skills/causeway-refactor-to-mixin.yaml",
+    "skills/causeway-review-security-permissions.yaml",
+    "skills/causeway-review-test-coverage-for-feature.yaml",
+    "skills/causeway-run-and-summarise-tests.yaml",
+    "skills/causeway-validate-metamodel.yaml",
+    "workflows/causeway-feature-change-workflow.yaml"
+  ]
+}

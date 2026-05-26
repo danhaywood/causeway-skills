@@ -1,0 +1,62 @@
+name: causeway-feature-definition-of-done
+type: guardrail
+description: >
+  Cross-cutting Definition of Done for Apache Causeway feature work.
+  Applies to all skills that add or change application behaviour.
+
+rules:
+  - id: implementation-location
+    rule: >
+      Confirm that behaviour is implemented in the right place: entity, mixin,
+      domain service, repository, view model, fixture, or test. Avoid moving
+      behaviour into an anaemic service layer unless the behaviour is genuinely
+      cross-aggregate, infrastructural, or orchestration-oriented.
+
+  - id: causeway-visible-surface
+    rule: >
+      Identify the Causeway-visible surface affected by the change: actions,
+      properties, collections, menus, view models, contributed members, REST/API
+      surface, or security features.
+
+  - id: business-rules
+    rule: >
+      Implement or review relevant business rules: hide, disable, validate,
+      default, choices, auto-complete, naming, described-as text, and action
+      semantics.
+
+  - id: fixtures
+    rule: >
+      Add or reuse fixture scripts, personas, builders, or test data factories
+      sufficient to exercise the feature deterministically.
+
+  - id: tests-required
+    rule: >
+      No feature implementation is complete without automated tests or an
+      explicit, written justification explaining why automated tests were not
+      added.
+
+  - id: verification-evidence
+    rule: >
+      Report verification evidence before finishing: tests added, commands run,
+      assertions covered, and any verification not performed.
+
+  - id: layout-impact
+    rule: >
+      Review layout/menu impact for any change that affects user-visible
+      members. Update layout XML or annotations consistently with project style.
+
+  - id: security-impact
+    rule: >
+      Review security impact for any new or changed member. Update permissions,
+      SecMan seed data, or role fixtures where applicable.
+
+  - id: backwards-compatibility
+    rule: >
+      Preserve stable member IDs, action names, property names, bookmarks, API
+      exposure, and layout references unless the requested change explicitly
+      requires a breaking change.
+
+  - id: not-done-until-summarised
+    rule: >
+      The final response must distinguish Implemented, Verified, and Not
+      verified / Follow-up items.

@@ -1,0 +1,41 @@
+name: causeway-refactor-to-mixin
+type: skill
+description: >
+  Refactor behaviour from an entity/service into a Causeway mixin while
+  preserving public behaviour and verification coverage.
+
+inherits:
+  - ../guardrails/causeway-feature-definition-of-done.yaml
+  - ../guardrails/causeway-testing-and-verification.yaml
+  - ../guardrails/causeway-metamodel-safety.yaml
+
+triggers:
+  - refactor to mixin
+  - move this action into a mixin
+  - extract contributed behaviour
+  - separate this module behaviour
+
+inputs:
+  required:
+    - existing_member
+    - target_type
+    - reason_for_refactor
+  optional:
+    - desired_mixin_name
+    - module_boundary
+    - backwards_compatibility_requirements
+
+steps:
+  - Identify current public member ID and behaviour.
+  - Create mixin using project naming convention.
+  - Move implementation while preserving visible name/member ID where required.
+  - Move or recreate support methods.
+  - Update layout/security references.
+  - Update tests to verify behaviour still appears on the target type.
+  - Add regression tests for old behaviour where compatibility matters.
+  - Run relevant tests and report commands/outcomes.
+
+checks:
+  - Public member identity is preserved unless intentionally changed.
+  - Layout and permission references are updated.
+  - Behaviour remains discoverable on the target type.

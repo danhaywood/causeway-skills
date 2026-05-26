@@ -1,0 +1,59 @@
+name: causeway-testing-and-verification
+type: guardrail
+description: >
+  Testing and verification rules for Apache Causeway agentic AI skills.
+
+rules:
+  - id: test-from-domain-surface
+    rule: >
+      Prefer tests that exercise Causeway-visible domain behaviour rather than
+      only private helper methods. For actions/properties/collections, test the
+      behaviour as exposed by the domain model where practical.
+
+  - id: fixture-backed
+    rule: >
+      Prefer fixture-backed tests over ad hoc object construction when
+      persistence, object identity, security, layout, menus, or repositories are
+      involved.
+
+  - id: happy-and-negative
+    rule: >
+      Every feature test set should include at least one happy-path case and at
+      least one negative/business-rule case unless explicitly inapplicable.
+
+  - id: business-rule-coverage
+    rule: >
+      Test hide/disable/validate/default/choices/auto-complete support methods
+      when the feature depends on them.
+
+  - id: persistence-coverage
+    rule: >
+      For persisted entities and relationships, verify round-trip persistence,
+      transaction boundaries, cascading/orphan behaviour, ordering, and reload
+      behaviour when relevant.
+
+  - id: security-coverage
+    rule: >
+      If the change affects permissions, menus, feature identifiers, or
+      privileged actions, include a security/permission verification or explicitly
+      state why it is handled elsewhere.
+
+  - id: layout-coverage
+    rule: >
+      If layout XML or annotations are updated, verify that referenced member IDs
+      still exist and that no orphaned layout entries were introduced.
+
+  - id: narrow-then-broad
+    rule: >
+      Run the narrowest relevant tests first, then a module-level or wider build
+      if practical.
+
+  - id: command-reporting
+    rule: >
+      Record exact commands used for verification, for example:
+      mvn -pl <module> -Dtest=<TestClass> test
+
+  - id: honest-failure
+    rule: >
+      If tests cannot be run, fail, or are only partially run, report that
+      clearly. Do not claim verification that was not performed.

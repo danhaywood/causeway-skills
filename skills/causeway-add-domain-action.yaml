@@ -1,0 +1,51 @@
+name: causeway-add-domain-action
+type: skill
+description: >
+  Add or change a Causeway domain action on an entity, view model, domain
+  service, or mixin, including business rules, layout impact, fixtures, tests,
+  and verification.
+
+inherits:
+  - ../guardrails/causeway-feature-definition-of-done.yaml
+  - ../guardrails/causeway-testing-and-verification.yaml
+  - ../guardrails/causeway-metamodel-safety.yaml
+
+triggers:
+  - add an action
+  - add a button
+  - expose this operation
+  - add behaviour to this domain object
+  - make this available in the UI
+
+inputs:
+  required:
+    - target_type
+    - action_name
+    - intended_behaviour
+  optional:
+    - parameters
+    - action_semantics
+    - visibility_rules
+    - usability_rules
+    - validation_rules
+    - layout_location
+    - security_roles
+
+steps:
+  - Inspect existing actions and project conventions.
+  - Decide whether the action belongs on the entity, a mixin, a view model, or a domain service.
+  - Add the action method with appropriate Causeway annotations and semantics.
+  - Add parameter names, parameter layout, defaults, choices, and validation where relevant.
+  - Add hide/disable/validate support methods or @MemberSupport equivalents.
+  - Update layout XML or annotations consistently with project style.
+  - Add or update fixture data sufficient to exercise the action.
+  - Add tests for happy path, disabled/hidden behaviour, validation failure, state transition, and side effects.
+  - Review security permissions and seed data.
+  - Run relevant tests and report commands/outcomes.
+
+checks:
+  - Action semantics are explicit and suitable.
+  - The action does not expose unsafe or technical behaviour.
+  - Support method signatures match the action signature.
+  - Tests verify both success and business-rule failure.
+  - Final report includes Implemented, Verified, and Not verified sections.

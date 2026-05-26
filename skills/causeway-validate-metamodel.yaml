@@ -1,0 +1,37 @@
+name: causeway-validate-metamodel
+type: skill
+description: >
+  Validate Apache Causeway metamodel consistency after a change.
+
+inherits:
+  - ../guardrails/causeway-metamodel-safety.yaml
+
+triggers:
+  - validate the metamodel
+  - check Causeway consistency
+  - check layout references
+  - review exposed members
+
+inputs:
+  required:
+    - changed_files_or_module
+  optional:
+    - layout_xml_files
+    - security_seed_data
+    - tests
+
+steps:
+  - Inspect changed domain classes, services, mixins, and view models.
+  - Check member names, support method names/signatures, annotations, and semantics.
+  - Check layout XML references.
+  - Check for accidentally exposed technical members.
+  - Check for duplicate or conflicting contributed members.
+  - Check security permission references where available.
+  - Run available metamodel/build tests.
+  - Produce a concise validation report.
+
+checks:
+  - No stale layout references.
+  - No unsupported support method signatures.
+  - No accidental technical exposure.
+  - No duplicate member conflicts.
